@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+.carousel .thumbs {
+  display: flex;
+  justify-content: center;
+}
