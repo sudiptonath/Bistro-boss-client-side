@@ -5,12 +5,12 @@ import { initializeApp } from "firebase/app";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyB0AErTDB8N08K3XAqHee0WTDx54iFXnE8",
-  authDomain: "bistro-boss-421dd.firebaseapp.com",
-  projectId: "bistro-boss-421dd",
-  storageBucket: "bistro-boss-421dd.firebasestorage.app",
-  messagingSenderId: "259405133044",
-  appId: "1:259405133044:web:f4b5146f49f50c74a41aa1"
+  apiKey:import.meta.env.VITE_apiKey,
+  authDomain:import.meta.env.VITE_authDomain,
+  projectId:import.meta.env.VITE_projectId,
+  storageBucket:import.meta.env.VITE_storageBucket,
+  messagingSenderId:import.meta.env.VITE_messagingSenderId,
+  appId:import.meta.env.VITE_appId
 };
 
 // Initialize Firebase

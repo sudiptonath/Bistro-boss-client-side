@@ -8,6 +8,8 @@ import Contact from "../components/pages/contactpage/Contact";
 import AuthLayout from "../layout/AuthLayout";
 import Login from "../components/pages/Auth/Login";
 import AddToCart from "../components/pages/order/AddToCart";
+import SIgnUp from "../components/pages/Auth/SIgnUp";
+import PrivateRoute from "./PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -20,7 +22,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/dashboard',
-        element: <Dashboard></Dashboard>
+        element: <PrivateRoute><Dashboard></Dashboard></PrivateRoute>
       },
       {
         path:'/menu',
@@ -48,6 +50,10 @@ const router = createBrowserRouter([
       {
         path:'/login',
         element:<Login></Login>
+      },
+      {
+        path:'/signup',
+        element:<SIgnUp></SIgnUp>
       }
     ]
   }

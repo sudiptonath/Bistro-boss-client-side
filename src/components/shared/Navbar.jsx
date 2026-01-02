@@ -4,6 +4,7 @@ import { IoCartOutline } from "react-icons/io5";
 import { CgProfile } from "react-icons/cg";
 import { CartContext } from "../../context/CartContext";
 import { useContext } from 'react';
+import { AuthContext } from '../../context/AuthProvider';
 
 const navLinkArr = [
     {
@@ -25,7 +26,16 @@ const navLinkArr = [
 ]
 
 const Navbar = () => {
-    const { cart } = useContext(CartContext)
+    const { user, logOut } = useContext(AuthContext);
+    const { cart } = useContext(CartContext);
+    
+
+    const HandleLogOut = () => {
+        logOut()
+        .then(()  => {})
+        .catch(error => console.log(error)
+        )
+    }
     return (
         <div className='fixed top-0 left-0 z-50 bg-black/50 backdrop-blur-lg  w-full text-white'>
             <div className="flex justify-between items-center max-w-[1800px] px-4 lg:px-10 mx-auto ">
@@ -48,7 +58,7 @@ const Navbar = () => {
                                     )
                                 }
                             </li>
-                             <li>
+                            <li>
                                 <NavLink to='/shop' className={({ isActive }) => `${isActive ? 'text-lime-400' : ''}`}>
                                     <div className='flex flex-row items-center'>
                                         <p >OUE SHOP</p>
@@ -110,12 +120,22 @@ const Navbar = () => {
 
                         </ul>
                     </div>
-                    <button className=' font-bold'>
-                        <NavLink to='/login'>
-                            <div className='flex flex-row items-center  gap-1'><span>SIGN IN</span>
-                                <CgProfile className=' text-3xl' /></div>
-                        </NavLink>
-                    </button>
+                    {
+                        user ? <>
+                            <button onClick={HandleLogOut} className=' font-bold'>
+                                <div className='flex flex-row items-center  gap-1'><span>SIGN OUT</span>
+                                    <CgProfile className=' text-3xl' /></div>
+                            </button>
+                        </> : <>
+                            <button className=' font-bold'>
+                                <NavLink to='/login'>
+                                    <div className='flex flex-row items-center  gap-1'><span>SIGN IN</span>
+                                        <CgProfile className=' text-3xl' /></div>
+                                </NavLink>
+                            </button>
+                        </>
+                    }
+
                 </div>
             </div>
         </div>
